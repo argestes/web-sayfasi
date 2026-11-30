@@ -1,14 +1,37 @@
 ---
 layout: default
+title: Web Sayfam
+page_class: home
+description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü'nün kişisel web sayfası.
 ---
-# {{ site.title }}
+<section class="home-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">ARAÇLAR VE ORTAK ŞABLONLAR</p>
+    <h1>{{ site.title }}</h1>
+    <p class="hero-welcome">Merhaba! Web sayfama hoş geldiniz.</p>
+    <p class="hero-description">Markdown belgeleri için ortak şablonlar ve tekrar kullanılabilir skill'ler.</p>
+    <div class="hero-actions"><a class="button button-primary" href="{{ '/skills/' | relative_url }}">Skills'i keşfet</a><a class="text-link" href="https://github.com/argestes/web-sayfasi">GitHub'da incele</a></div>
+    <div class="source-proof"><span>index.md SHA-256</span><code>{{ site.data.source_sha256 }}</code></div>
+  </div>
+  <a class="document-preview" href="{{ '/assets/examples/markdown-to-pdf.pdf' | relative_url }}" aria-label="Markdown to PDF örnek PDF dosyasını aç">
+    <div class="preview-topline"><span>ORTAK ŞABLON</span><span>PDF</span></div>
+    <div class="preview-sheet">
+      <span class="sheet-label">MARKDOWN TO PDF</span>
+      <h2>Fikirden<br>belgeye.</h2>
+      <p>Bir Markdown kaynağı.<br>Aynı şablonla HTML ve PDF.</p>
+      <div class="sheet-rule"></div>
+      <div class="sheet-table" aria-hidden="true"><span>Başlıklar</span><span>Türkçe</span><span>Tablolar</span><span>Kod blokları</span></div>
+      <div class="sheet-code" aria-hidden="true"># Markdown to PDF<br><span>merhaba("Dünya")</span></div>
+    </div>
+    <div class="preview-caption"><span>Örnek çıktıyı aç</span><span>A4 · PDF</span></div>
+  </a>
+</section>
 
-Merhaba! Web sayfama hoş geldiniz.
-
-index.md SHA-256: `{{ site.data.source_sha256 }}`
-
-## Skills
-
-[Markdown to PDF]({{ '/skills/markdown-to-pdf/' | relative_url }}) ile Markdown belgelerinden ortak Jekyll şablonuyla HTML ve PDF üretin.
-
-[Tüm skill'ler]({{ '/skills/' | relative_url }}) · [GitHub](https://github.com/argestes/web-sayfasi)
+<section class="skills-section" aria-labelledby="skills-heading">
+  <div class="section-heading"><div><p class="eyebrow">SKILL KÜTÜPHANESİ</p><h2 id="skills-heading">Skills</h2></div><a class="text-link" href="{{ '/skills/' | relative_url }}">Tüm skill'ler</a></div>
+  <article class="skill-card">
+    <div class="skill-symbol" aria-hidden="true"><span>md</span><span>pdf</span></div>
+    <div class="skill-card-copy"><p class="card-category">BELGE DÖNÜŞTÜRME</p><h3><a href="{{ '/skills/markdown-to-pdf/' | relative_url }}">Markdown to PDF</a></h3><p>Markdown belgelerinden ortak Jekyll şablonuyla HTML ve PDF üretin.</p><div class="tags"><span>Jekyll</span><span>HTML + PDF</span><span>Yerel kullanım</span></div></div>
+    <a class="button button-secondary" href="{{ '/skills/markdown-to-pdf/' | relative_url }}">Skill'i incele</a>
+  </article>
+</section>

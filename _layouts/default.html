@@ -1,13 +1,56 @@
 <!doctype html>
-<html lang="{{ site.lang }}">
+<html lang="{{ site.lang | default: 'tr' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ site.title }}</title>
+    <meta name="description" content="{{ page.description | default: 'Yiğit Ünlü: tekrar kullanılabilir araçlar, ortak şablonlar ve kişisel notlar.' | escape }}">
+    <meta name="theme-color" content="#172b4d">
+    <title>{{ page.title | default: site.title | escape }} · Yiğit Ünlü</title>
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   </head>
-  <body>
-    <main>
+  <body class="{{ page.page_class | default: 'page' }}">
+    <a class="skip-link" href="#main-content">İçeriğe geç</a>
+    <header class="site-header">
+      <div class="site-container header-inner">
+        <a class="brand" href="{{ '/' | relative_url }}" aria-label="Yiğit Ünlü, ana sayfa">
+          <span class="brand-mark" aria-hidden="true">YÜ</span>
+          <span>Yiğit Ünlü<span class="brand-caption">Kişisel web sayfası</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Ana menü">
+          <a href="{{ '/' | relative_url }}"{% if page.page_class == 'home' %} aria-current="page"{% endif %}>Ana sayfa</a>
+          <a href="{{ '/skills/' | relative_url }}"{% if page.url contains '/skills/' %} aria-current="page"{% endif %}>Skills</a>
+          <a class="nav-github" href="https://github.com/argestes/web-sayfasi">GitHub</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main-content" class="site-container main-content">
+      {% if page.page_class == 'skill-detail' %}
+      <div class="breadcrumb"><a href="{{ '/skills/' | relative_url }}">Skills</a><span aria-hidden="true">/</span><span>Markdown to PDF</span></div>
+      <div class="article-frame">
+        <article class="prose">
 {{ content }}
+        </article>
+        <aside class="skill-sidebar" aria-label="Skill bağlantıları">
+          <div class="sidebar-label">BELGE ARACI</div>
+          <h2>Bir kaynak.<br>İki çıktı.</h2>
+          <p>Ortak Jekyll şablonundan HTML ve PDF üretin.</p>
+          <a class="button button-primary" href="{{ '/assets/examples/markdown-to-pdf.pdf' | relative_url }}">Örnek PDF'i aç</a>
+          <a class="button button-secondary" href="https://github.com/argestes/web-sayfasi/releases/download/v1.0.2/markdown-to-pdf.zip">Skill paketini indir</a>
+          <a class="sidebar-source" href="https://github.com/argestes/web-sayfasi/tree/main/skills/markdown-to-pdf">GitHub kaynağını incele</a>
+          <div class="sidebar-tags"><span>Jekyll</span><span>HTML</span><span>PDF</span></div>
+        </aside>
+      </div>
+      {% else %}
+      <div class="{% if page.page_class == 'home' or page.page_class == 'skills-index' %}page-content{% else %}prose{% endif %}">
+{{ content }}
+      </div>
+      {% endif %}
     </main>
+    <footer class="site-footer">
+      <div class="site-container footer-inner">
+        <div><strong>Yiğit Ünlü</strong><span>Jekyll ile hazırlanır.</span></div>
+        <div class="footer-links"><a href="{{ '/skills/' | relative_url }}">Skills</a><a href="https://github.com/argestes/web-sayfasi/releases">Sürümler</a><a href="https://github.com/argestes/web-sayfasi">GitHub</a></div>
+      </div>
+    </footer>
   </body>
 </html>

@@ -2,6 +2,8 @@
 layout: default
 title: Markdown to PDF
 permalink: /skills/markdown-to-pdf/
+page_class: skill-detail
+description: Markdown belgelerini ortak Jekyll şablonundan HTML ve PDF olarak üretin. Kurulum, kullanım ve örnek çıktılar.
 ---
 # Markdown to PDF
 
