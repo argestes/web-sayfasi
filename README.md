@@ -25,7 +25,7 @@ Derlenen dosyalar `_site/` klasörüne yazılır.
 2. İlgili commit için `v1.1.0` gibi yeni bir tag oluşturun.
 3. GitHub'da bu tag ile normal bir release yayımlayın.
 
-`Build release site` iş akışı tag'in kaynaklarını derler. Release'e `site.tar.gz` ve `site.tar.gz.sha256` dosyalarını ekler. Mevcut dosyaların üzerine yazmaz. Eski bir release için Actions panelinden aynı iş akışını tag girdisiyle çalıştırabilirsiniz.
+`Build release site` iş akışı tag'in kaynaklarını derler. Release'e `site.tar.gz` ve `site.tar.gz.sha256` dosyalarını ekler. Mevcut dosyaları karşılaştırır ve üzerine yazmaz. Eksik dosyaları ekler. Eski bir release için Actions panelinden aynı iş akışını tag girdisiyle çalıştırabilirsiniz.
 
 TrueNAS Apps içindeki ayrı deploy uygulaması, son normal release'i 60 saniyede bir kontrol eder. Paket hazır olduğunda indirir ve kaynak commit'ini doğrular. NAS üzerinde Jekyll derlemesi yapılmaz. GitHub token'ı, gelen webhook veya NAS yönetim erişimi gerekmez.
 
