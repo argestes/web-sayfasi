@@ -6,3 +6,7 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - deploy
+  - tests
+  - release-artifacts
+  - README.md

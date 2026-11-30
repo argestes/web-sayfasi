@@ -9,3 +9,5 @@
 .env.*
 *.pem
 *.key
+/release-artifacts/
+__pycache__/
