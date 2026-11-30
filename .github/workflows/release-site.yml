@@ -61,6 +61,11 @@ jobs:
       - name: Build only the tagged source
         working-directory: source
         run: bundle exec jekyll build --config _config.yml,../automation/deploy/build-config.yml --destination ../built-site
+      - name: Check visible Markdown source hash
+        run: |
+          if [ -f source/index.md ]; then
+            python3 automation/deploy/verify_source_hash.py source/index.md built-site/index.html
+          fi
       - name: Create package and checksum
         env:
           TAG: ${{ steps.source.outputs.tag }}
