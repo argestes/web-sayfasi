@@ -1,0 +1,8 @@
+title: Web Sayfam
+lang: tr
+url: ""
+baseurl: ""
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

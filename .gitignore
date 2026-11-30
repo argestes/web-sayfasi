@@ -1,0 +1,11 @@
+/.bundle/
+/vendor/
+/_site/
+/.jekyll-cache/
+/.jekyll-metadata
+/.jekyll-server.log
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
