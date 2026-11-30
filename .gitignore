@@ -11,3 +11,5 @@
 *.key
 /release-artifacts/
 __pycache__/
+/.venv-mdpdf/
+/output/

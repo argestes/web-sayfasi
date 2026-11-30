@@ -6,3 +6,6 @@ exclude:
   - deploy
   - tests
   - release-artifacts
+  - /skills/markdown-to-pdf
+  - output
+  - .venv-mdpdf

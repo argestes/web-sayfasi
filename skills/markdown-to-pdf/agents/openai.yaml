@@ -1,0 +1,3 @@
+interface:
+  display_name: "Markdown to PDF"
+  short_description: "Markdown dosyalarını Jekyll ile PDF olarak üretin."

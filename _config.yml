@@ -10,3 +10,6 @@ exclude:
   - tests
   - release-artifacts
   - README.md
+  - /skills/markdown-to-pdf
+  - output
+  - .venv-mdpdf

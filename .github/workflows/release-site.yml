@@ -66,6 +66,11 @@ jobs:
           if [ -f source/index.md ]; then
             python3 automation/deploy/verify_source_hash.py source/index.md built-site/index.html
           fi
+      - name: Keep skill source files out of the public site
+        run: |
+          test ! -e built-site/skills/markdown-to-pdf/SKILL.md
+          test ! -e built-site/skills/markdown-to-pdf/scripts
+          test ! -e built-site/skills/markdown-to-pdf/Gemfile
       - name: Create package and checksum
         env:
           TAG: ${{ steps.source.outputs.tag }}

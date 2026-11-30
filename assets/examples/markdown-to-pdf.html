@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown to PDF örneği</title>
+  <style>@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt sans-serif;
+    color: #536174;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  color: #182536;
+  background: white;
+  font-family: "DejaVu Sans", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+}
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; break-after: avoid; }
+h1 { font-size: 23pt; margin: 0 0 16pt; color: #122a48; }
+h2 { font-size: 16pt; margin: 20pt 0 8pt; }
+h3 { font-size: 12pt; margin: 14pt 0 6pt; }
+p, ul, ol, blockquote, pre, table { margin: 0 0 10pt; }
+p { orphans: 3; widows: 3; }
+li { margin-bottom: 3pt; }
+ul, ol { padding-left: 20pt; }
+a { color: #145aa1; text-decoration: underline; overflow-wrap: anywhere; }
+blockquote { border-left: 3pt solid #b8cde5; padding: 4pt 12pt; color: #46556a; }
+code, pre { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 8.5pt; }
+code { background: #edf2f7; padding: 1pt 3pt; overflow-wrap: anywhere; }
+pre { background: #edf2f7; padding: 10pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { padding: 0; background: none; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 9.5pt; }
+th, td { border: 0.6pt solid #c7d1df; padding: 6pt 8pt; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #eaf0f7; font-weight: bold; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+img { max-width: 100%; max-height: 220mm; object-fit: contain; }
+hr { border: 0; border-top: 0.6pt solid #c7d1df; margin: 16pt 0; }
+@media screen {
+  body { max-width: 174mm; margin: 24px auto; padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+  <main><h1 id="markdown-to-pdf">Markdown to PDF</h1>
+
+<p>Bu örnek, ortak Jekyll şablonuyla aynı belgeden HTML ve PDF üretimini gösterir.</p>
+
+<h2 id="türkçe-karakterler">Türkçe karakterler</h2>
+
+<p>İstanbul, Iğdır, Çanakkale, Şanlıurfa ve Gölcük. Küçük harfler: ı, i, ç, ğ, ö, ş, ü.</p>
+
+<p><strong>Kalın metin</strong>, <em>vurgulu metin</em> ve <a href="https://jekyllrb.com/docs/">Jekyll belgelerine bağlantı</a> birlikte kullanılabilir.</p>
+
+<h2 id="listeler">Listeler</h2>
+
+<ol>
+  <li>Markdown kaynağını hazırlayın.</li>
+  <li>Ortak şablonla HTML üretin.</li>
+  <li>Aynı HTML’den PDF oluşturun.</li>
+</ol>
+
+<ul>
+  <li>Başlıklar ve paragraflar korunur.</li>
+  <li>Kod blokları okunur kalır.</li>
+  <li>Tablolar sayfa genişliğine uyar.</li>
+</ul>
+
+<h2 id="tablo">Tablo</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Özellik</th>
+      <th>Girdi</th>
+      <th>Çıktı</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dil</td>
+      <td>Türkçe, UTF-8</td>
+      <td>Ç, Ğ, İ, Ö, Ş, Ü</td>
+    </tr>
+    <tr>
+      <td>Biçim</td>
+      <td>Markdown</td>
+      <td>HTML ve PDF</td>
+    </tr>
+    <tr>
+      <td>Şablon</td>
+      <td>Jekyll ve ortak CSS</td>
+      <td>A4 sayfa düzeni</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="kod-bloğu">Kod bloğu</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">merhaba</span><span class="p">(</span><span class="n">ad</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="sh">&quot;</span><span class="s">Merhaba, </span><span class="si">{</span><span class="n">ad</span><span class="si">}</span><span class="s">!</span><span class="sh">&quot;</span>
+
+<span class="nf">print</span><span class="p">(</span><span class="nf">merhaba</span><span class="p">(</span><span class="sh">&quot;</span><span class="s">Dünya</span><span class="sh">&quot;</span><span class="p">))</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>Şablon, HTML ve PDF için aynı yazı stillerini kullanır.</p>
+</blockquote>
+
+<h2 id="i̇kinci-düzey-başlık">İkinci düzey başlık</h2>
+
+<h3 id="üçüncü-düzey-başlık">Üçüncü düzey başlık</h3>
+
+<p>Kaynakta geçen <code class="language-plaintext highlighter-rouge">{{ bu_bir_ornektir }}</code> ifadesi çalıştırılmaz; metin olarak kalır.</p>
+</main>
+</body>
+</html>
