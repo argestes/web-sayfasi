@@ -13,7 +13,7 @@ description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü
     <div class="hero-actions"><a class="button button-primary" href="{{ '/skills/' | relative_url }}">Skills'i keşfet</a><a class="text-link" href="https://github.com/argestes/web-sayfasi">GitHub'da incele</a></div>
     <div class="source-proof"><span>index.md SHA-256</span><code>{{ site.data.source_sha256 }}</code></div>
   </div>
-  <a class="document-preview" href="{{ '/assets/examples/markdown-to-pdf.pdf' | relative_url }}" aria-label="Markdown to PDF örnek PDF dosyasını aç">
+  <a class="document-preview" href="{{ '/skills/' | relative_url }}" aria-label="Skill’leri keşfet">
     <div class="preview-topline"><span>ORTAK ŞABLON</span><span>PDF</span></div>
     <div class="preview-sheet">
       <span class="sheet-label">MARKDOWN TO PDF</span>
@@ -23,7 +23,7 @@ description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü
       <div class="sheet-table" aria-hidden="true"><span>Başlıklar</span><span>Türkçe</span><span>Tablolar</span><span>Kod blokları</span></div>
       <div class="sheet-code" aria-hidden="true"># Markdown to PDF<br><span>merhaba("Dünya")</span></div>
     </div>
-    <div class="preview-caption"><span>Örnek çıktıyı aç</span><span>A4 · PDF</span></div>
+    <div class="preview-caption"><span>Skill’leri keşfet</span><span>A4 · PDF</span></div>
   </a>
 </section>
 
