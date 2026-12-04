@@ -35,3 +35,11 @@ description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü
     <a class="button button-secondary" href="{{ '/skills/markdown-to-pdf/' | relative_url }}">Skill'i incele</a>
   </article>
 </section>
+
+<section class="skills-section" aria-labelledby="blog-heading">
+  <div class="section-heading"><div><p class="eyebrow">TEKNİK NOTLAR</p><h2 id="blog-heading">Blog</h2></div></div>
+  <article class="skill-card">
+    <div class="skill-card-copy"><p class="card-category">YAZICI · SORUN GİDERME</p><h3><a href="{{ '/blog/eray-etp-80use-black-mark/' | relative_url }}">Eray ETP-80USE: 8 bip ve Black Mark çözümü</a></h3><p>Self-test, TCP 9100 ve ESC/POS ile inceleme. POS Printer Test üzerinden ulaşılan çözüm.</p></div>
+    <a class="button button-secondary" href="{{ '/blog/eray-etp-80use-black-mark/' | relative_url }}">Yazıyı oku</a>
+  </article>
+</section>
