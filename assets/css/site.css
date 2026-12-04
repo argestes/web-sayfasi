@@ -181,3 +181,13 @@ h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -.045em; }
   .skill-sidebar { position: static; padding: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* Blog entries have a text column and a reading link. */
+.blog-card { grid-template-columns: minmax(0, 1fr) auto; gap: 32px; }
+.blog-card .skill-card-copy { min-width: 0; }
+.blog-card .skill-card-copy > p:not(.card-category) { max-width: 65ch; }
+.blog-card > .button { grid-column: auto; }
+@media (max-width: 720px) {
+  .blog-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .blog-card > .button { grid-column: 1; justify-self: start; margin-top: 0; }
+}
