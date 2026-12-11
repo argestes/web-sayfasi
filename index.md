@@ -31,7 +31,7 @@ description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü
   <div class="section-heading"><div><p class="eyebrow">SKILL KÜTÜPHANESİ</p><h2 id="skills-heading">Skills</h2></div><a class="text-link" href="{{ '/skills/' | relative_url }}">Tüm skill'ler</a></div>
   <article class="skill-card">
     <div class="skill-symbol" aria-hidden="true"><span>md</span><span>pdf</span></div>
-    <div class="skill-card-copy"><p class="card-category">BELGE DÖNÜŞTÜRME</p><h3><a href="{{ '/skills/markdown-to-pdf/' | relative_url }}">Markdown to PDF</a></h3><p>Markdown belgelerinden ortak Jekyll şablonuyla HTML ve PDF üretin.</p><div class="tags"><span>Jekyll</span><span>HTML + PDF</span><span>Yerel kullanım</span></div></div>
+    <div class="skill-card-copy"><p class="card-category">BELGE DÖNÜŞTÜRME</p><h3><a href="{{ '/skills/markdown-to-pdf/' | relative_url }}">Markdown to PDF</a></h3><p>Markdown belgelerinden aynı A4 şablonuyla HTML ve PDF üretin.</p><div class="tags"><span>Mac + Windows</span><span>HTML + PDF</span><span>Yerel kullanım</span></div></div>
     <a class="button button-secondary" href="{{ '/skills/markdown-to-pdf/' | relative_url }}">Skill'i incele</a>
   </article>
 </section>

@@ -4,13 +4,13 @@ lang: tr
 ---
 # Markdown to PDF
 
-Bu örnek, ortak Jekyll şablonuyla aynı belgeden HTML ve PDF üretimini gösterir.
+Bu örnek, ortak A4 şablonuyla aynı belgeden HTML ve PDF üretimini gösterir.
 
 ## Türkçe karakterler
 
 İstanbul, Iğdır, Çanakkale, Şanlıurfa ve Gölcük. Küçük harfler: ı, i, ç, ğ, ö, ş, ü.
 
-**Kalın metin**, *vurgulu metin* ve [Jekyll belgelerine bağlantı](https://jekyllrb.com/docs/) birlikte kullanılabilir.
+**Kalın metin**, *vurgulu metin* ve [örnek bağlantı](https://example.com/) birlikte kullanılabilir.
 
 ## Listeler
 
@@ -28,7 +28,7 @@ Bu örnek, ortak Jekyll şablonuyla aynı belgeden HTML ve PDF üretimini göste
 |:---|:---|:---|
 | Dil | Türkçe, UTF-8 | Ç, Ğ, İ, Ö, Ş, Ü |
 | Biçim | Markdown | HTML ve PDF |
-| Şablon | Jekyll ve ortak CSS | A4 sayfa düzeni |
+| Şablon | Ortak CSS | A4 sayfa düzeni |
 
 ## Kod bloğu
 

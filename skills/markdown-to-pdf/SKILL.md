@@ -1,35 +1,16 @@
 ---
 name: markdown-to-pdf
-description: "Convert local Markdown documents into HTML and PDF with the shared Jekyll template. Use for Markdown to PDF requests; use a general PDF workflow for editing existing PDFs or filling forms."
+description: Convert local Markdown to HTML and PDF with the same A4 template on macOS or Windows. Use for digital PDFs or for a grayscale PDF requested by the markdown-printing skill; this skill never prints.
 ---
 
 # Markdown to PDF
 
-Produce an HTML document and a real PDF from the same Jekyll template. Preserve the document's language and content.
-
-## Run
-
-Use Python 3.10+, Ruby 3.1+, Bundler, and Pango. The setup command installs Jekyll and WeasyPrint in the personal Codex skill runtime directory. With an existing dependency environment, invoke `scripts/convert.py` directly instead.
+Use Python 3.10+ and Chromium. Once per Python environment, run `python -m pip install -r <skill-dir>/requirements.txt` and `python -m playwright install chromium`. On macOS use `python3` or your virtual environment's Python. Existing Edge or Chrome can be selected with `--browser msedge` or `--browser chrome`; no bundled browser is needed with those flags.
 
 ```sh
-bash "$SKILL_DIR/scripts/setup.sh"
-bash "$SKILL_DIR/scripts/convert.sh" document.md --output-dir output/pdf
+python <skill-dir>/scripts/convert.py document.md --output-dir output
 ```
 
-`SKILL_DIR` is this skill's directory. The command prints the final HTML and PDF paths. The output stem defaults to the input filename. Use `--title` or `--lang` when the document needs explicit metadata. Standard YAML front matter can supply `title` and `lang`.
+The outputs share the same template. Digital output is in color; `--grayscale` renders one grayscale PDF and matching HTML, including embedded images. Use `--assets-dir` to permit local raster images under that folder. Remote images and active HTML are blocked. Use `--title` and `--lang` to override metadata; use `--overwrite` only when replacing existing outputs is intended.
 
-For local images, pass `--assets-dir` with their allowed directory. The converter embeds permitted raster images in the HTML. It blocks remote resource loads and active HTML. Links remain clickable. Liquid expressions in the input remain text.
-
-## Template and checks
-
-The shared layout and CSS are in `assets/jekyll/`. Change these files when the user requests a reusable style change. Use `examples/example.md` to check Turkish characters, headings, lists, links, code blocks, and tables.
-
-Render every PDF page with Poppler and inspect the images before delivery:
-
-```sh
-pdftoppm -r 120 -png output/pdf/document.pdf output/pdf/document-page
-```
-
-Check page breaks, table widths, code wrapping, and glyphs. Extract representative text with `pdftotext` to check content. Correct the template or content when either check fails, then regenerate both outputs. Report the final PDF and HTML paths and any remaining limitation.
-
-The converter uses an isolated Jekyll source directory. It reads document metadata but runs only the bundled template. The skill does not provide a web upload service or change a site's deployment.
+Inspect the PDF for missing text, clipped content and page breaks before delivering it. Do not submit a print job from this skill.

@@ -1,10 +1,5 @@
 <!doctype html>
-<html lang="tr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Markdown to PDF örneği</title>
-  <style>@page {
+<html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Markdown to PDF örneği</title><style>@page {
   size: A4;
   margin: 18mm 18mm 20mm;
   @bottom-right {
@@ -45,79 +40,59 @@ hr { border: 0; border-top: 0.6pt solid #c7d1df; margin: 16pt 0; }
 @media screen {
   body { max-width: 174mm; margin: 24px auto; padding: 0 16px; }
 }
-</style>
-</head>
-<body>
-  <main><h1 id="markdown-to-pdf">Markdown to PDF</h1>
-
-<p>Bu örnek, ortak Jekyll şablonuyla aynı belgeden HTML ve PDF üretimini gösterir.</p>
-
-<h2 id="türkçe-karakterler">Türkçe karakterler</h2>
-
+</style></head><body><main><h1>Markdown to PDF</h1>
+<p>Bu örnek, ortak A4 şablonuyla aynı belgeden HTML ve PDF üretimini gösterir.</p>
+<h2>Türkçe karakterler</h2>
 <p>İstanbul, Iğdır, Çanakkale, Şanlıurfa ve Gölcük. Küçük harfler: ı, i, ç, ğ, ö, ş, ü.</p>
-
-<p><strong>Kalın metin</strong>, <em>vurgulu metin</em> ve <a href="https://jekyllrb.com/docs/">Jekyll belgelerine bağlantı</a> birlikte kullanılabilir.</p>
-
-<h2 id="listeler">Listeler</h2>
-
+<p><strong>Kalın metin</strong>, <em>vurgulu metin</em> ve <a href="https://example.com/">örnek bağlantı</a> birlikte kullanılabilir.</p>
+<h2>Listeler</h2>
 <ol>
-  <li>Markdown kaynağını hazırlayın.</li>
-  <li>Ortak şablonla HTML üretin.</li>
-  <li>Aynı HTML’den PDF oluşturun.</li>
+<li>Markdown kaynağını hazırlayın.</li>
+<li>Ortak şablonla HTML üretin.</li>
+<li>Aynı HTML&#x27;den PDF oluşturun.</li>
 </ol>
-
 <ul>
-  <li>Başlıklar ve paragraflar korunur.</li>
-  <li>Kod blokları okunur kalır.</li>
-  <li>Tablolar sayfa genişliğine uyar.</li>
+<li>Başlıklar ve paragraflar korunur.</li>
+<li>Kod blokları okunur kalır.</li>
+<li>Tablolar sayfa genişliğine uyar.</li>
 </ul>
-
-<h2 id="tablo">Tablo</h2>
-
+<h2>Tablo</h2>
 <table>
-  <thead>
-    <tr>
-      <th>Özellik</th>
-      <th>Girdi</th>
-      <th>Çıktı</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Dil</td>
-      <td>Türkçe, UTF-8</td>
-      <td>Ç, Ğ, İ, Ö, Ş, Ü</td>
-    </tr>
-    <tr>
-      <td>Biçim</td>
-      <td>Markdown</td>
-      <td>HTML ve PDF</td>
-    </tr>
-    <tr>
-      <td>Şablon</td>
-      <td>Jekyll ve ortak CSS</td>
-      <td>A4 sayfa düzeni</td>
-    </tr>
-  </tbody>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Girdi</th>
+<th>Çıktı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dil</td>
+<td>Türkçe, UTF-8</td>
+<td>Ç, Ğ, İ, Ö, Ş, Ü</td>
+</tr>
+<tr>
+<td>Biçim</td>
+<td>Markdown</td>
+<td>HTML ve PDF</td>
+</tr>
+<tr>
+<td>Şablon</td>
+<td>Ortak CSS</td>
+<td>A4 sayfa düzeni</td>
+</tr>
+</tbody>
 </table>
+<h2>Kod bloğu</h2>
+<pre><code class="language-python">def merhaba(ad):
+    return f&quot;Merhaba, {ad}!&quot;
 
-<h2 id="kod-bloğu">Kod bloğu</h2>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">merhaba</span><span class="p">(</span><span class="n">ad</span><span class="p">):</span>
-    <span class="k">return</span> <span class="sa">f</span><span class="sh">&quot;</span><span class="s">Merhaba, </span><span class="si">{</span><span class="n">ad</span><span class="si">}</span><span class="s">!</span><span class="sh">&quot;</span>
-
-<span class="nf">print</span><span class="p">(</span><span class="nf">merhaba</span><span class="p">(</span><span class="sh">&quot;</span><span class="s">Dünya</span><span class="sh">&quot;</span><span class="p">))</span>
-</code></pre></div></div>
-
+print(merhaba(&quot;Dünya&quot;))
+</code></pre>
 <blockquote>
-  <p>Şablon, HTML ve PDF için aynı yazı stillerini kullanır.</p>
+<p>Şablon, HTML ve PDF için aynı yazı stillerini kullanır.</p>
 </blockquote>
-
-<h2 id="i̇kinci-düzey-başlık">İkinci düzey başlık</h2>
-
-<h3 id="üçüncü-düzey-başlık">Üçüncü düzey başlık</h3>
-
-<p>Kaynakta geçen <code class="language-plaintext highlighter-rouge">{{ bu_bir_ornektir }}</code> ifadesi çalıştırılmaz; metin olarak kalır.</p>
-</main>
-</body>
-</html>
+<h2>İkinci düzey başlık</h2>
+<h3>Üçüncü düzey başlık</h3>
+<p>Kaynakta geçen <code>{{ bu_bir_ornektir }}</code> ifadesi çalıştırılmaz; metin olarak kalır.</p>
+</main></body></html>

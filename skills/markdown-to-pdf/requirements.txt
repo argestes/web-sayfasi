@@ -1,1 +1,4 @@
-weasyprint==70.0
+markdown-it-py>=4,<5
+playwright>=1.58,<2
+Pillow>=11,<13
+PyYAML>=6,<7

@@ -7,5 +7,6 @@ exclude:
   - tests
   - release-artifacts
   - /skills/markdown-to-pdf
+  - /skills/markdown-printing
   - output
   - .venv-mdpdf

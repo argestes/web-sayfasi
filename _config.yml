@@ -11,5 +11,6 @@ exclude:
   - release-artifacts
   - README.md
   - /skills/markdown-to-pdf
+  - /skills/markdown-printing
   - output
   - .venv-mdpdf

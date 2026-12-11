@@ -1,8 +1,7 @@
-#!/bin/sh
-set -eu
-skill_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-runtime="${CODEX_HOME:-$HOME/.codex}/skill-runtimes/markdown-to-pdf"
-python3 -m venv "$runtime/python"
-"$runtime/python/bin/python3" -m pip install -r "$skill_dir/requirements.txt"
-BUNDLE_PATH="$runtime/ruby" bundle install --gemfile "$skill_dir/Gemfile"
-printf 'Markdown to PDF dependencies installed.\n'
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+RUNTIME="${MARKDOWN_PDF_VENV:-$HOME/.codex/skill-runtimes/markdown-to-pdf/portable}"
+python3 -m venv "$RUNTIME"
+"$RUNTIME/bin/python" -m pip install -r "$ROOT/requirements.txt"
+"$RUNTIME/bin/python" -m playwright install chromium

@@ -1,13 +1,11 @@
-"""Render local Markdown through Jekyll and print the same HTML with WeasyPrint."""
+"""Render local Markdown to HTML and a printable PDF on macOS or Windows."""
 
 import argparse
 import base64
 import html
+from io import BytesIO
 import mimetypes
-import os
 import re
-import subprocess
-import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -19,9 +17,10 @@ SUPPRESS = {"script", "style", "iframe", "object", "embed", "form"}
 
 
 class DocumentBody(HTMLParser):
-    def __init__(self, input_path, asset_root):
+    def __init__(self, input_path, asset_root, grayscale=False):
         super().__init__(convert_charrefs=True)
         self.input_path, self.asset_root = input_path, asset_root
+        self.grayscale = grayscale
         self.inside, self.suppressed, self.parts = False, 0, []
 
     def image(self, value):
@@ -36,7 +35,16 @@ class DocumentBody(HTMLParser):
             raise ValueError("Use a PNG, JPEG, GIF, or WebP image")
         if path.stat().st_size > 10 * 1024 * 1024:
             raise ValueError("Image exceeds 10 MiB")
-        return "data:" + kind + ";base64," + base64.b64encode(path.read_bytes()).decode()
+        data = path.read_bytes()
+        if self.grayscale:
+            from PIL import Image, ImageOps
+            with Image.open(BytesIO(data)) as image:
+                rgba = ImageOps.exif_transpose(image).convert("RGBA")
+                gray = Image.merge("LA", (ImageOps.grayscale(rgba), rgba.getchannel("A")))
+                output = BytesIO()
+                gray.save(output, format="PNG")
+                data, kind = output.getvalue(), "image/png"
+        return "data:" + kind + ";base64," + base64.b64encode(data).decode()
 
     def handle_starttag(self, tag, attrs):
         if tag == "main":
@@ -87,55 +95,62 @@ class DocumentBody(HTMLParser):
 
 
 def convert(args):
-    # Homebrew libraries need an explicit search path on some macOS Python builds.
-    if os.sys.platform == "darwin" and not os.environ.get("DYLD_FALLBACK_LIBRARY_PATH"):
-        libraries = [str(p) for p in [Path("/opt/homebrew/lib"), Path("/usr/local/lib")] if p.is_dir()]
-        os.environ["DYLD_FALLBACK_LIBRARY_PATH"] = ":".join(libraries)
-    cache = Path(os.environ.setdefault("XDG_CACHE_HOME", str(Path(tempfile.gettempdir()) / "markdown-to-pdf-cache")))
-    cache.mkdir(parents=True, exist_ok=True)
-    from weasyprint import HTML
-    from weasyprint.urls import URLFetcher
+    from markdown_it import MarkdownIt
+    from playwright.sync_api import sync_playwright
+    import yaml
 
-    source = args.input.expanduser().resolve()
-    if not source.is_file():
-        raise ValueError("Input Markdown file does not exist")
+    source = args.input.expanduser().resolve(strict=True)
     output = args.output_dir.expanduser().resolve()
     output.mkdir(parents=True, exist_ok=True)
     stem = args.stem or source.stem
-    if not stem or stem in {".", ".."} or any(c in stem for c in "/\\\x00\r\n"):
-        raise ValueError("Output stem must be a filename without a directory")
+    if not stem or stem in {".", ".."} or any(c in stem for c in '/\\\\\x00\r\n:<>|?*"'):
+        raise ValueError("Output stem must be a portable filename")
     html_path, pdf_path = output / (stem + ".html"), output / (stem + ".pdf")
     if not args.overwrite and (html_path.exists() or pdf_path.exists()):
         raise ValueError("Output exists; choose another stem or pass --overwrite")
-    env = os.environ.copy()
-    env["BUNDLE_GEMFILE"] = str(args.gemfile.expanduser().resolve())
-    with tempfile.TemporaryDirectory(prefix="markdown-to-pdf-") as work:
-        draft = Path(work) / "document.html"
-        subprocess.run(["bundle", "exec", "ruby", str(SKILL / "scripts/render.rb"),
-                        str(source), str(draft), str(SKILL / "assets/jekyll"), args.title or "", args.lang or ""],
-                       cwd=SKILL, env=env, check=True)
-        document = draft.read_text()
-        body = DocumentBody(source, args.assets_dir.expanduser().resolve() if args.assets_dir else None)
-        body.feed(document)
-        before, content = document.split("<main>", 1)
-        _, after = content.rsplit("</main>", 1)
-        document = before + "<main>" + "".join(body.parts) + "</main>" + after
-        resource_errors = []
-        embedded_fetcher = URLFetcher(allowed_protocols={"data"}, allow_redirects=False)
 
-        def fetch(url, *positional, **kwargs):
-            if not url.startswith("data:"):
-                resource_errors.append("External resource blocked")
-                raise ValueError("Only embedded resources can be rendered")
-            return embedded_fetcher.fetch(url, *positional, **kwargs)
-
-        pdf = HTML(string=document, url_fetcher=fetch).write_pdf()
-        if resource_errors:
-            raise ValueError("Document requested external resources")
-        if not pdf.startswith(b"%PDF-"):
-            raise ValueError("PDF renderer returned an invalid document")
-        html_path.write_text(document)
-        pdf_path.write_bytes(pdf)
+    markdown = source.read_text(encoding="utf-8-sig")
+    metadata = {}
+    front = re.match(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", markdown, re.S)
+    if front:
+        metadata = yaml.safe_load(front[1]) or {}
+        if not isinstance(metadata, dict):
+            raise ValueError("YAML front matter must be a mapping")
+        markdown = markdown[front.end():]
+    title = html.escape(str(args.title or metadata.get("title") or source.stem), quote=True)
+    lang = html.escape(str(args.lang or metadata.get("lang") or "en"), quote=True)
+    rendered = MarkdownIt("commonmark", {"html": False}).enable("table").enable("strikethrough").render(markdown)
+    root = args.assets_dir.expanduser().resolve(strict=True) if args.assets_dir else None
+    sanitizer = DocumentBody(source, root, args.grayscale)
+    sanitizer.feed("<main>" + rendered + "</main>")
+    sanitizer.close()
+    css = (SKILL / "assets/jekyll/document.css").read_text(encoding="utf-8")
+    if args.grayscale:
+        css += """\n@page { @bottom-right { color: #555; } }
+* { color: #000 !important; border-color: #888 !important; }
+body { background: #fff; }
+code, pre, th { background: #eee; }
+pre code { background: none; }"""
+    csp = "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    document = (f'<!doctype html>\n<html lang="{lang}"><head><meta charset="utf-8">'
+                f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
+                f'<title>{title}</title><style>{css}</style></head><body><main>'
+                + "".join(sanitizer.parts) + "</main></body></html>\n")
+    with sync_playwright() as playwright:
+        options = {} if args.browser == "chromium" else {"channel": args.browser}
+        browser = playwright.chromium.launch(**options)
+        try:
+            context = browser.new_context(offline=True, java_script_enabled=False, service_workers="block")
+            context.route("**/*", lambda request: request.abort())
+            page = context.new_page()
+            page.set_content(document, wait_until="load", timeout=15000)
+            pdf = page.pdf(print_background=True, prefer_css_page_size=True)
+        finally:
+            browser.close()
+    if not pdf.startswith(b"%PDF-"):
+        raise ValueError("Renderer returned an invalid PDF")
+    html_path.write_text(document, encoding="utf-8")
+    pdf_path.write_bytes(pdf)
     print("HTML:", html_path)
     print("PDF:", pdf_path)
 
@@ -148,12 +163,13 @@ def main():
     parser.add_argument("--title")
     parser.add_argument("--lang")
     parser.add_argument("--assets-dir", type=Path)
-    parser.add_argument("--gemfile", type=Path, default=SKILL / "Gemfile")
+    parser.add_argument("--browser", choices=["chromium", "chrome", "msedge"], default="chromium")
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--grayscale", action="store_true")
     args = parser.parse_args()
     try:
         convert(args)
-    except (ValueError, OSError, ImportError, subprocess.CalledProcessError) as error:
+    except (ValueError, OSError, ImportError) as error:
         parser.exit(1, f"Conversion failed: {error}\n")
 
 
