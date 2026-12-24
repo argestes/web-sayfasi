@@ -9,6 +9,7 @@ description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü
     <p class="eyebrow">ARAÇLAR VE ORTAK ŞABLONLAR</p>
     <h1>{{ site.title }}</h1>
     <p class="hero-welcome">Merhaba! Web sayfama hoş geldiniz.</p>
+    <p class="hero-welcome"><strong>Güvendiğim ve iyi iş yapan insanlarla elimizden geleni yapacağız. Olduğu kadar.</strong></p>
     <p class="hero-description">Markdown belgeleri için ortak şablonlar ve tekrar kullanılabilir skill'ler.</p>
     <div class="hero-actions"><a class="button button-primary" href="{{ '/skills/' | relative_url }}">Skills'i keşfet</a><a class="text-link" href="https://github.com/argestes/web-sayfasi">GitHub'da incele</a></div>
     <div class="source-proof"><span>index.md SHA-256</span><code>{{ site.data.source_sha256 }}</code></div>
