@@ -10,3 +10,4 @@ exclude:
   - /skills/markdown-printing
   - output
   - .venv-mdpdf
+  - webinar-api

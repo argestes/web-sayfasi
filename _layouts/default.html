@@ -19,6 +19,7 @@
         <nav class="site-nav" aria-label="Ana menü">
           <a href="{{ '/' | relative_url }}"{% if page.page_class == 'home' %} aria-current="page"{% endif %}>Ana sayfa</a>
           <a href="{{ '/skills/' | relative_url }}"{% if page.url contains '/skills/' %} aria-current="page"{% endif %}>Skills</a>
+          <a href="{{ '/webinar/' | relative_url }}"{% if page.url == '/webinar/' %} aria-current="page"{% endif %}>Webinar</a>
           <a class="nav-github" href="https://github.com/argestes/web-sayfasi">GitHub</a>
         </nav>
       </div>

@@ -13,3 +13,6 @@
 __pycache__/
 /.venv-mdpdf/
 /output/
+
+/webinar-api/data/
+/webinar-api/*.sqlite3*

@@ -191,3 +191,17 @@ h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -.045em; }
   .blog-card { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .blog-card > .button { grid-column: 1; justify-self: start; margin-top: 0; }
 }
+
+.webinar-panel { display:grid;grid-template-columns:1fr 1fr;gap:36px;max-width:850px;margin:36px auto;align-items:start }
+.webinar-panel h1 { font-size:clamp(2.5rem,5vw,4rem);margin:0 0 18px }
+.webinar-form { padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--pale);display:grid;gap:12px }
+.webinar-form label { font-weight:600;color:var(--ink) }
+.webinar-form input[type=email] { background:white;border:1px solid #adbacd;border-radius:8px;padding:12px;width:100%;min-width:0 }
+.webinar-form button { cursor:pointer }
+.webinar-form button:disabled { opacity:.6;cursor:wait }
+.webinar-privacy { font-size:.82rem;color:var(--muted);margin:0!important }
+.webinar-trap { position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden }
+#webinar-result { font-size:.95rem;margin:0!important;min-height:1.4em }
+#webinar-result[data-state=success] { color:#126b39 }
+#webinar-result[data-state=error] { color:#a22525 }
+@media(max-width:700px){.webinar-panel{grid-template-columns:1fr;gap:14px;margin:12px auto}.webinar-form{padding:20px}.site-nav{gap:12px;flex-wrap:wrap}}
