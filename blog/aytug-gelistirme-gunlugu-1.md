@@ -8,7 +8,7 @@ description: "Aytuğ’un Android prototipi, Masabaşı ve Cep varyantları ve B
 
 29 Aralık 2026 · Yiğit Ünlü
 
-Aytuğ’un ilk prototipini eski bir Android telefon üzerinde geliştirmeye başladım. Bu projede bir sohbet uygulamasından daha farklı bir deney peşindeyim: Bir yapay zekâ ajanı, içinde bulunduğu cihazın fiziksel ve hesaplama sınırlarıyla birlikte tasarlanırsa nasıl bir yazılım ortaya çıkar?
+Aytuğ’un ilk prototipini eski bir Android telefon üzerinde geliştirmeye başladım. Bu projede bir sohbet uygulamasından daha farklı bir deney peşindeyim: Bir yapay zekâ ajanı, içinde bulunduğu cihazın fiziksel ve hesaplama sınırlarıyla birlikte tasarlanırsa nasıl bir şey ortaya çıkar?
 
 Son birkaç gündür modeli ve uygulamayı ayrı ayrı değerlendiriyorum. Bir dil modelini değiştirmekle bir ajanı değiştirmek aynı şey değil. Ajanın davranışı, onu çevreleyen uygulamanın tasarımına da bağlı.
 
