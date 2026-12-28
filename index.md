@@ -44,3 +44,7 @@ description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü
     <a class="button button-secondary" href="{{ '/blog/eray-etp-80use-black-mark/' | relative_url }}">Yazıyı oku</a>
   </article>
 </section>
+
+<section class="skills-section" aria-labelledby="newsletter-heading">
+  <div class="section-heading"><div><p class="eyebrow">NEWSLETTER</p><h2 id="newsletter-heading">Haberler</h2></div><a class="button button-secondary" href="{{ '/newsletter/' | relative_url }}">Haber kanallarına katıl</a></div>
+</section>

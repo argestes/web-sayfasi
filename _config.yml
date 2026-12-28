@@ -15,3 +15,6 @@ exclude:
   - output
   - .venv-mdpdf
   - webinar-api
+newsletter:
+  google_group_url: ""
+  whatsapp_group_url: ""
