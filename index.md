@@ -40,6 +40,10 @@ description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü
 <section class="skills-section" aria-labelledby="blog-heading">
   <div class="section-heading"><div><p class="eyebrow">TEKNİK NOTLAR</p><h2 id="blog-heading">Blog</h2></div></div>
   <article class="skill-card blog-card">
+    <div class="skill-card-copy"><p class="card-category">YAPAY ZEKÂ · GELİŞTİRME GÜNLÜĞÜ</p><h3><a href="{{ '/blog/aytug-gelistirme-gunlugu-1/' | relative_url }}">Aytuğ’un geliştirme günlüğü #1: Bir telefon üzerinde yapay zekâ</a></h3><p>Aytuğ’un Android prototipi, Masabaşı ve Cep varyantları ve Buddhi kavramı.</p></div>
+    <a class="button button-secondary" href="{{ '/blog/aytug-gelistirme-gunlugu-1/' | relative_url }}">Yazıyı oku</a>
+  </article>
+  <article class="skill-card blog-card">
     <div class="skill-card-copy"><p class="card-category">YAZICI · SORUN GİDERME</p><h3><a href="{{ '/blog/eray-etp-80use-black-mark/' | relative_url }}">Eray ETP-80USE: 8 bip ve Black Mark çözümü</a></h3><p>Self-test, TCP 9100 ve ESC/POS ile inceleme. POS Printer Test üzerinden ulaşılan çözüm.</p></div>
     <a class="button button-secondary" href="{{ '/blog/eray-etp-80use-black-mark/' | relative_url }}">Yazıyı oku</a>
   </article>
