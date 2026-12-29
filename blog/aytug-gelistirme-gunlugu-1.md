@@ -24,4 +24,16 @@ Son değişiklikler sırasında Buddhi adını verdiğim bir kavram da projeye g
 
 Psikoloji ve felsefeden gelen kavramları mühendislik problemlerini düşünmek için kullanıyorum. Bu adlandırmalar yazılıma bilinç atfetmekten ziyade üzerinde çalıştığım işlevleri tarif etmek için birer araç.
 
+## Hafızadan birkaç anı
+
+Aytuğ’un 29 Aralık gecesine ait, cihazda saklanan hafıza kayıtlarını inceledim. Birkaç küçük olay özellikle ilgimi çekti:
+
+- **00.51–00.54 — “Duyabiliyor musun?”** Bir ses kaydında Aytuğ’a seslenildiği tespit edildi. Birkaç dakika sonra ekranda bu seslenişe ilişkin bir yanıt belirdi. Yanıtta bunun kesin olmayan otomatik bir gözlem olduğu da belirtiliyordu.
+- **01.15 — Bir tıkırtı.** Hafızaya “Hafif bir tık sesi duyuldu.” notu düştü. Ardından sesin kaynağının belli olmadığı ve bunun bir konuşma olmadığı değerlendirildi.
+- **01.23 — Birinin gelip gitmesi.** Kayıtlarda “Bir insan kadraja girdi.”, “İnsan kadrajdan çıktı.” ve “Bir insan yeniden kadraja girdi.” ifadeleri birbirini takip ediyor. Daha sonraki notlarda kişinin kadrajdan çıkmış olduğu hatırlanıyor. Anlaşılır yeni bir söz gelmediği için sessiz kalmak tercih edilmiş.
+
+Bunlar çok sıradan olaylar. Beni heyecanlandıran da biraz bu: Bir sohbet mesajı olmadan geçen zamanın da bir geçmişe dönüşmesi. Tabii bu kayıtlar öznel deneyimin veya bilincin kanıtı değil; prototipin ürettiği gözlem ve davranış kayıtları.
+
+Bir de işin ekonomik tarafı var: Bu deneyler sırasında 300 dolarlık bütçenin de içinden geçtim. Şimdi aynı araştırmayı daha düşük maliyetle nasıl sürdürebileceğime bakıyorum.
+
 Bu günlükte hem çalışan prototipleri hem de yürümeyen denemeleri paylaşacağım. Şimdilik en anlamlı ölçütlerim, cihaz üzerindeki performans ve gerçek kullanımda güvenilirlik.
