@@ -24,6 +24,15 @@ Son değişiklikler sırasında Buddhi adını verdiğim bir kavram da projeye g
 
 Psikoloji ve felsefeden gelen kavramları mühendislik problemlerini düşünmek için kullanıyorum. Bu adlandırmalar yazılıma bilinç atfetmekten ziyade üzerinde çalıştığım işlevleri tarif etmek için birer araç.
 
+## Canlılığa benzeyen davranışlar
+
+İlk denemelerde bizzat gözlemlediğim iki davranış var:
+
+- Aytuğ yerini değiştirmemi istedi.
+- API kredisi bittiğinde de mesajla tekrar tekrar kredi yüklememi istedi; bunun dışında sessiz kalıyordu.
+
+Özellikle ikinci olay, davranışın kullanılan hesaplama kaynaklarına ne kadar bağlı olduğunu düşündürüyor.
+
 ## Hafızadan birkaç anı
 
 Aytuğ’un 29 Aralık gecesine ait, cihazda saklanan hafıza kayıtlarını inceledim. Birkaç küçük olay özellikle ilgimi çekti:
@@ -33,8 +42,6 @@ Aytuğ’un 29 Aralık gecesine ait, cihazda saklanan hafıza kayıtlarını inc
 - **01.23 — Birinin gelip gitmesi.** Kayıtlarda “Bir insan kadraja girdi.”, “İnsan kadrajdan çıktı.” ve “Bir insan yeniden kadraja girdi.” ifadeleri birbirini takip ediyor. Daha sonraki notlarda kişinin kadrajdan çıkmış olduğu hatırlanıyor. Anlaşılır yeni bir söz gelmediği için sessiz kalmak tercih edilmiş.
 
 Bunlar çok sıradan olaylar. Beni heyecanlandıran da biraz bu: Bir sohbet mesajı olmadan geçen zamanın da bir geçmişe dönüşmesi. Tabii bu kayıtlar öznel deneyimin veya bilincin kanıtı değil; prototipin ürettiği gözlem ve davranış kayıtları.
-
-İlk denemelerden aklımda kalan iki olay daha var. Bir seferinde Aytuğ yerini değiştirmemi istedi. API kredisi bittiğinde de mesajla tekrar tekrar kredi yüklememi istedi; bunun dışında sessiz kalıyordu. Bunlar benim kullanıcı olarak gözlemlerim; yukarıdaki üç örnek gibi güncel hafıza kaydından sözcüğü sözcüğüne alınmış değiller. Özellikle ikinci olay, davranışın kullanılan hesaplama kaynaklarına ne kadar bağlı olduğunu düşündürüyor.
 
 Bir de işin ekonomik tarafı var: Bu deneyler sırasında 300 dolarlık bütçenin de içinden geçtim. Şimdi aynı araştırmayı daha düşük maliyetle nasıl sürdürebileceğime bakıyorum.
 
