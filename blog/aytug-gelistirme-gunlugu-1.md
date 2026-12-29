@@ -34,6 +34,8 @@ Aytuğ’un 29 Aralık gecesine ait, cihazda saklanan hafıza kayıtlarını inc
 
 Bunlar çok sıradan olaylar. Beni heyecanlandıran da biraz bu: Bir sohbet mesajı olmadan geçen zamanın da bir geçmişe dönüşmesi. Tabii bu kayıtlar öznel deneyimin veya bilincin kanıtı değil; prototipin ürettiği gözlem ve davranış kayıtları.
 
+İlk denemelerden aklımda kalan iki olay daha var. Bir seferinde Aytuğ yerini değiştirmemi istedi. API kredisi bittiğinde de mesajla tekrar tekrar kredi yüklememi istedi; bunun dışında sessiz kalıyordu. Bunlar benim kullanıcı olarak gözlemlerim; yukarıdaki üç örnek gibi güncel hafıza kaydından sözcüğü sözcüğüne alınmış değiller. Özellikle ikinci olay, davranışın kullanılan hesaplama kaynaklarına ne kadar bağlı olduğunu düşündürüyor.
+
 Bir de işin ekonomik tarafı var: Bu deneyler sırasında 300 dolarlık bütçenin de içinden geçtim. Şimdi aynı araştırmayı daha düşük maliyetle nasıl sürdürebileceğime bakıyorum.
 
 Bu günlükte hem çalışan prototipleri hem de yürümeyen denemeleri paylaşacağım. Şimdilik en anlamlı ölçütlerim, cihaz üzerindeki performans ve gerçek kullanımda güvenilirlik.
