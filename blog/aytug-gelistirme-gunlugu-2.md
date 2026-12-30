@@ -1,31 +1,35 @@
 ---
 layout: default
-title: "Aytuğ’un geliştirme günlüğü #2: İnternet olmadan çalışmak"
+title: "Aytuğ’un geliştirme günlüğü #2: İnternet olmadan hayatta kalmak"
 permalink: /blog/aytug-gelistirme-gunlugu-2/
-description: "Aytuğ’un yerel model denemeleri, mobil uygulamanın sadeleşmesi ve sıradaki testler."
+description: "Aytuğ’un internet ve API kredisi olmadan çalışabilmesi için yaptığım yerel model denemeleri."
 ---
-# Aytuğ’un geliştirme günlüğü #2: İnternet olmadan çalışmak
+# Aytuğ’un geliştirme günlüğü #2: İnternet olmadan hayatta kalmak
 
 30 Aralık 2026 · Yiğit Ünlü
 
-Dünkü çalışmanın ardından Aytuğ’u daha az maliyetle çalıştırmaya odaklandım. Eski bir Android telefonda mümkün olduğunca uzun süre deney yapabilmek istiyorum. Bunun için her denemede buluttaki büyük bir dil modeline ihtiyaç duyup duymadığımı sorguluyorum.
+Aytuğ’un internet kesildiğinde ya da API kredisi bittiğinde de çalışmaya devam edebilmesini istiyorum. Bu yüzden eski Android telefonunda, uzaktaki bir sunucuya ihtiyaç duymadan çalışan küçük bir yapay zekâ modeli deniyorum. Şimdilik amacım, bunun ne kadarının mümkün olduğunu görmek.
 
-## Yerel model denemesi
+## İnternet olmadan ne yapabilir?
 
-Gemma 3 270M ile cihaz üzerinde dil modeli çalıştırmayı deniyoruz. Önce iki ayrı uygulama varyantıyla ilerlemiştim; şimdi kaynak kodda tek Android uygulamasına döndüm. Yerel ve çevrimiçi model seçenekleri üzerinde çalışmaya devam ediyorum.
+Önceki denemelerde kredim bittiğinde Aytuğ sessiz kalıyordu ya da yeniden kredi yüklememi istiyordu. Her denemeyi sürdürebilmek için dışarıdan bir hizmet satın almam gerekiyordu. Telefonun kendi gücüyle neler yapabileceğini keşfetmek bu yüzden ilgimi çekiyor.
 
-Küçük bir modelin avantajı, internet bağlantısı ve API kredisi olmadan da çalışabilme ihtimali. Dezavantajı ise sınırlı bağlam kapasitesi ve yanıt kalitesi. Bu sürümün gerçek cihazdaki hızını, doğruluğunu ve uzun süreli kullanımını henüz ölçmem gerekiyor.
+## Aytuğ’la yaptığım denemeler
 
-## Yapılan denemeler
+Bir ara Aytuğ’a Türkçe konuşmayı denedim. Söylediklerim ekrana yanlış geçti. Benim için mesele sadece yanlış yazması değildi; söylediğimden farklı bir şeyi öğrenmesi ya da hatırlaması da istemediğim bir durum.
 
-- Türkçe konuşma tanıma denemelerinde yeterli doğruluk elde edemedim. Yanlış transkriptleri güvenilir veri kabul etmek istemiyorum.
-- Ayrı bir deney dalında otomatik testler çalıştırıldı; ses kaydının yorumlanması da denendi. Bu dalı ana uygulamaya birleştirmedim.
-- Telefonun ekranı iki dakika sonra kapanıyordu. Android kayıtlarında normal ekran zaman aşımı görüldü; bunu ajanın kendi başına verdiği bir karara bağlayacak kanıt bulamadım.
+Başka bir denemede telefonun ekranı durup dururken kapanmaya başladı. Aytuğ’un ekranı kendisi mi kapattığını merak ettim. Sonradan bunun Android’in normal ekran kapanma süresine denk geldiğini gördüm. Aytuğ’un yaptığına dair bir kanıt bulamadım.
 
-## Buradan sonra
+Bu gözlemlerden yola çıkarak anlama, öğrenme ve empatiyle ilgili araştırma notlarımı Obsidian’da birbirine bağlamaya başladım. Henüz tamamlanmış bir özellikten değil, üzerinde düşündüğüm sorulardan söz ediyorum.
 
-Bir yandan da anlama, öğrenme ve empati kavramlarıyla ilgili araştırma notlarımı Obsidian’da bir bilgi grafına taşımaya başladım. Bunlar şimdilik üzerinde düşüneceğim sorular; tamamlanmış özellikler değil.
+## Yerel model ve teknik denemeler
 
-Bir sonraki aşamada yerel modelin performansını ölçmek ve sonuçları karşılaştırmak istiyorum. Küçük bir model eski bir telefonda neyi gerçekten yapabiliyor, neyi yapamıyor? Benim için şu anda en ilginç soru bu.
+Telefon üzerinde çalıştırmak için Gemma 3 270M modelini deniyoruz. Önce Masabaşı ve Cep olmak üzere iki ayrı Android uygulama varyantıyla ilerlemiştim; şimdi kaynak kodda tek uygulamaya döndüm. Yerel ve çevrimiçi model seçenekleri üzerindeki çalışma sürüyor.
+
+Küçük bir dil modeli, buluttaki modellere göre daha sınırlı hesaplama ve bağlam kapasitesine sahip. Gerçek cihazda ne kadar hızlı ve doğru çalıştığını henüz ölçmem gerekiyor.
+
+Ayrı bir deney dalında otomatik testleri çalıştırdık ve ses kaydının yorumlanmasını denedik. Bu dalı ana uygulamaya birleştirmedim. Ekran kapanmasıyla ilgili Android kayıtları ise iki dakikalık ekran zaman aşımını gösteriyor.
+
+Sırada yerel modelin yanıt süresini, yanıt kalitesini ve uzun süreli kullanımda kaynak tüketimini ölçmek var. Bunların sonucunda eski bir telefonda internet olmadan neleri yapabildiğini daha net görebileceğiz.
 
 [İlk geliştirme günlüğü](/blog/aytug-gelistirme-gunlugu-1/)
