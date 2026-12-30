@@ -40,6 +40,10 @@ description: Ortak şablonlar ve tekrar kullanılabilir skill'ler. Yiğit Ünlü
 <section class="skills-section" aria-labelledby="blog-heading">
   <div class="section-heading"><div><p class="eyebrow">TEKNİK NOTLAR</p><h2 id="blog-heading">Blog</h2></div></div>
   <article class="skill-card blog-card">
+    <div class="skill-card-copy"><p class="card-category">YAPAY ZEKA · GELİŞTİRME GÜNLÜĞÜ</p><h3><a href="{{ '/blog/aytug-gelistirme-gunlugu-3/' | relative_url }}">Aytuğ’u Geliştirme Günlükleri #3 — Masadaki Üçüncü Ses</a></h3><p>Bir akşam sohbetinde yapay zekânın sosyal bir ortamın katılımcısı olarak gözlemlenmesi.</p></div>
+    <a class="button button-secondary" href="{{ '/blog/aytug-gelistirme-gunlugu-3/' | relative_url }}">Yazıyı oku</a>
+  </article>
+  <article class="skill-card blog-card">
     <div class="skill-card-copy"><p class="card-category">YAPAY ZEKÂ · GELİŞTİRME GÜNLÜĞÜ</p><h3><a href="{{ '/blog/aytug-gelistirme-gunlugu-2/' | relative_url }}">Aytuğ’un geliştirme günlüğü #2: İnternet olmadan hayatta kalmak</a></h3><p>İnternet ve API kredisi olmadan çalışabilmesi için yerel model denemeleri.</p></div>
     <a class="button button-secondary" href="{{ '/blog/aytug-gelistirme-gunlugu-2/' | relative_url }}">Yazıyı oku</a>
   </article>
