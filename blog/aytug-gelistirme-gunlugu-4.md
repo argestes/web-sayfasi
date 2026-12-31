@@ -32,7 +32,7 @@ Diffie–Hellman (DH) iki tarafın aynı gizli değeri açık bir iletişim kana
 
 Burada tartıştığım davranış, bir ajanın güvenlik koşullarını belirsiz gördüğünde durabilmesi. Bu, her reddin doğru olduğu anlamına gelmez: açık değerleri özel değerlerle karıştıran bir ret de yanlış olabilir. Dolayısıyla değerlendirme şu sorularla yapılmalı: İletilen veri hangi sınıfta? Karşı taraf doğrulandı mı? Başarı ve hata koşulları ne? Kararın gerekçesi gözlemlerle eşleşiyor mu?
 
-İnsan açısından ise bir göreve odaklanmak bazen diğer ihtiyaçlarımızı görünmez kılabilir. Context window benzetmesini bu yüzden kullanıyorum; insanın zihni bir dil modelinin bağlam penceresi gibi çalışmak zorunda değil. Görevlerimiz hayatımızın bir parçası, tamamı değil.
+
 
 </details>
 
