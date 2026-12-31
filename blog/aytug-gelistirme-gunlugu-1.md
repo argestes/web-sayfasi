@@ -1,5 +1,6 @@
 ---
 layout: default
+reader_note: aytug-gelistirme-gunlugu-1
 title: "Aytuğ’un geliştirme günlüğü #1: Bir telefon üzerinde yapay zekâ"
 permalink: /blog/aytug-gelistirme-gunlugu-1/
 description: "Aytuğ’un Android prototipi, Masabaşı ve Cep varyantları ve Buddhi kavramı üzerine ilk geliştirme günlüğü."
@@ -20,7 +21,7 @@ Bu henüz tamamlanmış bir çevrimdışı ürün değil. Cihaz üzerinde modeli
 
 ## Buddhi: karar üzerine düşünmek
 
-Son değişiklikler sırasında Buddhi adını verdiğim bir kavram da projeye girdi. Hint felsefesindeki ayırt etme ve muhakeme düşüncesinden esinleniyor. Bunun yazılım açısından bana düşündürdüğü soru şu: Bir düşünce ile kesinleşmiş bir karar arasındaki fark nedir?
+Son değişiklikler sırasında Buddhi adını verdiğim bir kavram da projeye girdi. Hint felsefesindeki ayırt etme, akıl ve muhakeme düşüncesinden esinleniyor. Aytuğ’da düşünceleri değerlendiren, ayırt eden ve karar veren mekanizmaya bu adı verdim.
 
 Psikoloji ve felsefeden gelen kavramları mühendislik problemlerini düşünmek için kullanıyorum. Bu adlandırmalar yazılıma bilinç atfetmekten ziyade üzerinde çalıştığım işlevleri tarif etmek için birer araç.
 

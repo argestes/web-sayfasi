@@ -6,7 +6,7 @@
     <meta name="description" content="{{ page.description | default: 'Yiğit Ünlü: tekrar kullanılabilir araçlar, ortak şablonlar ve kişisel notlar.' | escape }}">
     <meta name="theme-color" content="#172b4d">
     <title>{{ page.title | default: site.title | escape }} · Yiğit Ünlü</title>
-    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=1.0.8">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v=1.1.9">
   </head>
   <body class="{{ page.page_class | default: 'page' }}">
     <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -40,6 +40,13 @@
           <a class="sidebar-source" href="https://github.com/argestes/web-sayfasi/tree/main/skills/markdown-to-pdf">GitHub kaynağını incele</a>
           <div class="sidebar-tags"><span>Jekyll</span><span>HTML</span><span>PDF</span></div>
         </aside>
+      </div>
+      {% elsif page.reader_note %}
+      {% assign article_parts = content | split: '</h1>' %}
+      <div class="blog-article-layout">
+        <header class="prose blog-article-heading">{{ article_parts | first }}</h1><div class="article-konustur"><button type="button" class="button button-secondary konustur-button" disabled aria-label="Yazıyı Konuştur (yakında)">&#9654; Yazıyı Konuştur <span class="konustur-soon">Yakında</span></button></div></header>
+        {{ site.data.reader_notes[page.reader_note] }}
+        <article class="prose blog-article-body">{{ article_parts | slice: 1, article_parts.size | join: '</h1>' }}</article>
       </div>
       {% else %}
       <div class="{% if page.page_class == 'home' or page.page_class == 'skills-index' %}page-content{% else %}prose{% endif %}">

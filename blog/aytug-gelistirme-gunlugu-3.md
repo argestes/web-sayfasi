@@ -1,5 +1,6 @@
 ---
 layout: default
+reader_note: aytug-gelistirme-gunlugu-3
 title: "Aytuğ’u Geliştirme Günlükleri #3 — Masadaki Üçüncü Ses"
 permalink: /blog/aytug-gelistirme-gunlugu-3/
 description: "Bir akşam sohbetinde yapay zekânın sosyal bir ortamın katılımcısı olarak gözlemlenmesi."

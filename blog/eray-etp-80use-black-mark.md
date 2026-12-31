@@ -1,5 +1,6 @@
 ---
 layout: default
+reader_note: eray-etp-80use-black-mark
 title: "Eray ETP-80USE: 8 bip, kesme hatası ve Black Mark çözümü"
 permalink: /blog/eray-etp-80use-black-mark/
 description: "Eray ETP-80USE üzerinde self-test, TCP 9100 ve ESC/POS ile hata ayıklama. POS Printer Test ile Black Mark modunu kapatarak ulaşılan çözüm."

@@ -1,5 +1,6 @@
 ---
 layout: default
+reader_note: aytug-gelistirme-gunlugu-2
 title: "Aytuğ’un geliştirme günlüğü #2: İnternet olmadan hayatta kalmak"
 permalink: /blog/aytug-gelistirme-gunlugu-2/
 description: "Aytuğ’un internet ve API kredisi olmadan çalışabilmesi için yaptığım yerel model denemeleri."
