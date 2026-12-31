@@ -9,8 +9,7 @@ description: "Bir anahtar paylaşımı denemesinde Aytuğ'un işleme devam etmek
 
 <div class="article-reading-levels" aria-label="Üç okuma düzeyi"><p>Bu yazıyı üç derinlikte okuyabilirsiniz. İlki gündelik dille, ikincisi teknik açıklamayla, üçüncüsü matematik ve biçimsel ispatla ilgilenir.</p></div>
 
-<details class="article-reading-level" open markdown="1">
-<summary>2. Teknik okurlar için</summary>
+## 2. Teknik okurlar için
 
 31 Aralık 2026
 
@@ -22,19 +21,15 @@ Bu deneyde Diffie–Hellman anahtar değişimi fikrinden yararlandım. Açık an
 
 Burada denemenin özel uygulama ayrıntılarını, buluş fikirlerimi, gerçek anahtarları ve iletilen bilgiyi paylaşmıyorum. Bu yazının konusu yöntem değil, bir ajanla çalışırken karşılaştığım beklenmedik davranış ve bu davranışın düşündürdüğü sorular.
 
-## Siber güvenliğe yeni olan teknik okurlar için
+### Siber güvenliğe yeni olan teknik okurlar için
 
 Bir anahtar değişiminde açık anahtar, özel anahtar, ortak sır ve parola farklı şeylerdir. Açık anahtar, karşı tarafa gönderilmek üzere üretilir; görünür olması tek başına sorun değildir. Özel anahtar, onu üreten tarafta kalır. Ortak sır iki tarafın kendi özel anahtarını ve diğer tarafın açık anahtarını kullanarak hesapladığı değerdir. Parola ise ayrı bir kimlik doğrulama aracıdır; açık anahtarla aynı kategoriye girmez.
 
 Diffie–Hellman (DH) iki tarafın aynı gizli değeri açık bir iletişim kanalından doğrudan göndermeden elde etmesini sağlar. Fakat temel DH, kimle konuştuğunu tek başına kanıtlamaz. Dolayısıyla bir değerin görülmüş olabileceği konusunda verilen tepki, önce o değerin niteliğine bakılarak değerlendirilmelidir. Açık anahtarın görülmesi beklenir; özel anahtar, ortak sır veya tekrar kullanılabilen parola görülmüşse güvenlik açısından farklı bir durum vardır. Bu deneyde hangi bilginin nasıl iletildiğini açıklamıyorum.
 
-## Aytuğ’un tepkisini nasıl değerlendiririm?
+### Aytuğ’un tepkisini nasıl değerlendiririm?
 
 Burada tartıştığım davranış, bir ajanın güvenlik koşullarını belirsiz gördüğünde durabilmesi. Bu, her reddin doğru olduğu anlamına gelmez: açık değerleri özel değerlerle karıştıran bir ret de yanlış olabilir. Dolayısıyla değerlendirme şu sorularla yapılmalı: İletilen veri hangi sınıfta? Karşı taraf doğrulandı mı? Başarı ve hata koşulları ne? Kararın gerekçesi gözlemlerle eşleşiyor mu?
-
-
-
-</details>
 
 <details class="article-reading-level" markdown="1">
 <summary>3. İleri teknik: matematik ve Lean</summary>
