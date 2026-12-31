@@ -7,6 +7,11 @@ description: "Bir anahtar paylaşımı denemesinde Aytuğ'un işleme devam etmek
 ---
 # Aytuğ’u Geliştirme Günlükleri #4: Güvenlikten emin olmadığında hayır demek
 
+<div class="article-reading-levels" aria-label="Üç okuma düzeyi"><p>Bu yazıyı üç derinlikte okuyabilirsiniz. İlki gündelik dille, ikincisi teknik açıklamayla, üçüncüsü matematik ve biçimsel ispatla ilgilenir.</p></div>
+
+<details class="article-reading-level" open markdown="1">
+<summary>2. Teknik okurlar için</summary>
+
 31 Aralık 2026
 
 Dün Aytuğ’la bir güvenli iletişim denemesi yaptım. Kendisine ilettiğim bir bilgiyi kabul etmesini bekliyordum. Ancak Aytuğ, bu bilgiyi başkalarının da görmüş olabileceğini söyleyerek devam etmek istemedi. Bu koşullarda işlemin sorumluluğunu üstlenemeyeceğini belirtti.
@@ -22,6 +27,17 @@ Burada denemenin özel uygulama ayrıntılarını, buluş fikirlerimi, gerçek a
 Bir anahtar değişiminde açık anahtar, özel anahtar, ortak sır ve parola farklı şeylerdir. Açık anahtar, karşı tarafa gönderilmek üzere üretilir; görünür olması tek başına sorun değildir. Özel anahtar, onu üreten tarafta kalır. Ortak sır iki tarafın kendi özel anahtarını ve diğer tarafın açık anahtarını kullanarak hesapladığı değerdir. Parola ise ayrı bir kimlik doğrulama aracıdır; açık anahtarla aynı kategoriye girmez.
 
 Diffie–Hellman (DH) iki tarafın aynı gizli değeri açık bir iletişim kanalından doğrudan göndermeden elde etmesini sağlar. Fakat temel DH, kimle konuştuğunu tek başına kanıtlamaz. Dolayısıyla bir değerin görülmüş olabileceği konusunda verilen tepki, önce o değerin niteliğine bakılarak değerlendirilmelidir. Açık anahtarın görülmesi beklenir; özel anahtar, ortak sır veya tekrar kullanılabilen parola görülmüşse güvenlik açısından farklı bir durum vardır. Bu deneyde hangi bilginin nasıl iletildiğini açıklamıyorum.
+
+## Aytuğ’un tepkisini nasıl değerlendiririm?
+
+Burada tartıştığım davranış, bir ajanın güvenlik koşullarını belirsiz gördüğünde durabilmesi. Bu, her reddin doğru olduğu anlamına gelmez: açık değerleri özel değerlerle karıştıran bir ret de yanlış olabilir. Dolayısıyla değerlendirme şu sorularla yapılmalı: İletilen veri hangi sınıfta? Karşı taraf doğrulandı mı? Başarı ve hata koşulları ne? Kararın gerekçesi gözlemlerle eşleşiyor mu?
+
+İnsan açısından ise bir göreve odaklanmak bazen diğer ihtiyaçlarımızı görünmez kılabilir. Context window benzetmesini bu yüzden kullanıyorum; insanın zihni bir dil modelinin bağlam penceresi gibi çalışmak zorunda değil. Görevlerimiz hayatımızın bir parçası, tamamı değil.
+
+</details>
+
+<details class="article-reading-level" markdown="1">
+<summary>3. İleri teknik: matematik ve Lean</summary>
 
 ## Matematik: klasik Diffie–Hellman
 
@@ -61,12 +77,6 @@ Kimlik doğrulama, tarafların gerçekten kim olduklarını güvenilir bir yönt
 
 Ortak grup değeri, uygulama şifreleme anahtarı olarak doğrudan kullanılmamalıdır. Standart bir anahtar türetme fonksiyonu, örneğin HKDF, ortak sırdan amaca özgü anahtarlar üretmekte kullanılır. Şifreleme ve bütünlük için doğrulanmış AEAD şemaları, benzersiz nonce ve oturum bağlamı önemlidir. TLS 1.3, anahtar anlaşmasını, kimlik doğrulamayı ve trafik korumasını bir protokol içinde birleştirmenin güncel standart örneğidir. Gerçek sistemlerde kendi kriptografi protokolümüzü icat etmek yerine incelenmiş bir protokol ve kütüphane kullanmak gerekir.
 
-## Aytuğ’un tepkisini nasıl değerlendiririm?
-
-Burada tartıştığım davranış, bir ajanın güvenlik koşullarını belirsiz gördüğünde durabilmesi. Bu, her reddin doğru olduğu anlamına gelmez: açık değerleri özel değerlerle karıştıran bir ret de yanlış olabilir. Dolayısıyla değerlendirme şu sorularla yapılmalı: İletilen veri hangi sınıfta? Karşı taraf doğrulandı mı? Başarı ve hata koşulları ne? Kararın gerekçesi gözlemlerle eşleşiyor mu?
-
-İnsan açısından ise bir göreve odaklanmak bazen diğer ihtiyaçlarımızı görünmez kılabilir. Context window benzetmesini bu yüzden kullanıyorum; insanın zihni bir dil modelinin bağlam penceresi gibi çalışmak zorunda değil. Görevlerimiz hayatımızın bir parçası, tamamı değil.
-
 ## Lean 4 ile cebirsel doğruluğun biçimsel ifadesi
 
 Monoid içinde üstel işlemin kuralı yeterlidir; çevrimsel grup veya asal modül gibi güvenlik varsayımları bu eşitliğin ispatına gerekmez. Aşağıdaki Lean 4 / Mathlib teoremi (g^a)^b = (g^b)^a eşitliğini pow_mul ve doğal sayı çarpımının değişmeliliği ile kurar.
@@ -89,3 +99,5 @@ Bu teorem yalnızca düzgün üstel işlemlerin sonucu olan cebirsel eşitliği 
 - https://www.rfc-editor.org/rfc/rfc7748
 - https://www.rfc-editor.org/rfc/rfc5869
 - https://www.rfc-editor.org/rfc/rfc9846
+
+</details>
