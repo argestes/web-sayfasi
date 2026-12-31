@@ -223,3 +223,6 @@ h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -.045em; }
 
 /* Diary 4: progressively disclosed reading depths */
 .article-reading-levels{color:var(--muted,#45576f);font-size:.95rem;margin-bottom:1.1rem}.article-reading-levels p{margin:0}.article-reading-level{border:1px solid var(--line,#d9e3ef);border-radius:12px;margin:0 0 1.1rem;padding:0 1.15rem;min-width:0;overflow-wrap:anywhere}.article-reading-level>summary{cursor:pointer;font-weight:700;line-height:1.45;padding:1rem 0;color:var(--ink,#172b4d);font-size:1.14rem}.article-reading-level>summary:focus-visible{outline:3px solid #9dbdff;outline-offset:2px;border-radius:5px}.article-reading-level[open]{padding-bottom:.85rem}.article-reading-level pre{max-width:100%;overflow:auto}.article-reading-level summary:hover{color:var(--blue,#3e6397)}@media(max-width:400px){.article-reading-level{padding-left:.8rem;padding-right:.8rem}}
+
+/* Narration service link: no automatic article cache yet. */
+.article-konustur .konustur-link-note{margin:.55rem 0 0;font-size:.84rem;line-height:1.5;color:var(--muted,#45576f);max-width:52ch;}
