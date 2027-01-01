@@ -226,3 +226,6 @@ h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -.045em; }
 
 /* Narration service link: no automatic article cache yet. */
 .article-konustur .konustur-link-note{margin:.55rem 0 0;font-size:.84rem;line-height:1.5;color:var(--muted,#45576f);max-width:52ch;}
+
+/* Article narration */
+.article-konustur{max-width:100%}.article-konustur .konustur-button{font:inherit;font-weight:700;cursor:pointer}.article-konustur .konustur-button:focus-visible{outline:3px solid #9dbdff;outline-offset:3px}.narration-progress-text{display:inline-block;font-size:.85rem;margin-left:.65rem;color:var(--muted,#45576f)}.narration-progress{display:block;width:min(100%,24rem);height:.65rem;margin:.65rem 0 0;accent-color:#3e6397}.narration-progress[hidden],.narration-progress-text[hidden]{display:none}.article-konustur .narration-disclosure{font-size:.8rem;color:var(--muted,#45576f);margin:.4rem 0 0}.article-konustur audio{display:none}
