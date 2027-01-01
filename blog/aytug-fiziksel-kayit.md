@@ -1,11 +1,11 @@
 ---
 layout: default
 reader_note: aytug-fiziksel-kayit
-title: "Aytuğ’u Geliştirme Günlükleri: Kâğıt üzerinde bir geçmiş"
+title: "Aytuğ’u Geliştirme Günlükleri #5: Kâğıt üzerinde bir geçmiş"
 permalink: /blog/aytug-fiziksel-kayit/
 description: "Bir dijital kaydın fiziksel belgeyle ilişkilendirilmesi ve insan şahitliği üzerine iki baskılı bir deney."
 ---
-# Aytuğ’u Geliştirme Günlükleri: Kâğıt üzerinde bir geçmiş
+# Aytuğ’u Geliştirme Günlükleri #5: Kâğıt üzerinde bir geçmiş
 
 *2 Ocak 2027*
 
