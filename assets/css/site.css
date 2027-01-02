@@ -37,7 +37,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -.045em; }
 .home h1 { font-size: clamp(3.2rem, 5.3vw, 4.8rem); margin: 0 0 25px; font-weight: 750; }
 .hero-welcome { margin: 0 0 13px; font-size: 1.35rem; line-height: 1.5; color: var(--ink); letter-spacing: -.025em; }
 .hero-description { margin: 0; max-width: 400px; color: var(--muted); font-size: 1.06rem; line-height: 1.75; }
-.hero-actions { display: flex; align-items: center; gap: 24px; margin-top: 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 28px; }
 .button { display: inline-flex; justify-content: center; align-items: center; padding: 12px 21px; border-radius: 8px; font-size: .92rem; line-height: 1.4; font-weight: 650; text-decoration: none; border: 1px solid transparent; transition: background .15s, border-color .15s; }
 .button-primary { background: var(--ink); color: #fff; }
 .button-primary:hover { background: #244473; color: white; }
@@ -85,7 +85,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.15; letter-spacing: -.045em; }
 .footer-inner { min-height: 137px; display: flex; align-items: center; justify-content: space-between; gap: 32px; font-size: .85rem; }
 .footer-inner strong { color: var(--ink); font-size: .93rem; font-weight: 650; display: block; margin-bottom: 5px; }
 .footer-inner span { color: var(--muted); }
-.footer-links { display: flex; gap: 24px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
 .footer-links a { text-decoration: none; color: var(--muted); }
 .footer-links a:hover { color: var(--blue); }
 .catalog-heading { margin: 20px 0 42px; }
